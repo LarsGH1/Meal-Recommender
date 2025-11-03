@@ -1,0 +1,192 @@
+body {
+  background: linear-gradient(135deg, #f8fafc, #e6eafe 85%);
+  font-family: 'Segoe UI', Arial, sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  color: #1a2236;
+}
+
+.container {
+  max-width: 700px;
+  margin: 40px auto;
+  background: #fff;
+  border-radius: 1.1em;
+  box-shadow: 0 6px 32px rgba(40,50,110,0.12);
+  padding: 36px 28px 40px 28px;
+  position: relative;
+}
+
+.main-title {
+  text-align: center;
+  font-size: 2.5em;
+  margin-bottom: 0.7em;
+  letter-spacing: -2px;
+  color: #4f5ff0;
+  font-weight: 800;
+}
+
+.goal-form label {
+  font-weight: 600;
+  margin-bottom: 7px;
+  display: block;
+  font-size: 1.07em;
+}
+
+.goal-form textarea {
+  width: 100%;
+  border-radius: 0.6em;
+  border: 1px solid #c5d0e6;
+  padding: 13px;
+  font-size: 1em;
+  margin-bottom: 17px;
+  transition: border 0.2s;
+  min-height: 70px;
+  resize: vertical;
+}
+
+.goal-form textarea:focus {
+  border: 1.5px solid #4f5ff0;
+  outline: none;
+}
+
+.submit-btn {
+  display: inline-block;
+  background: #6b7cf8;
+  color: #fff;
+  border: none;
+  border-radius: 0.8em;
+  padding: 13px 32px;
+  font-size: 1.1em;
+  cursor: pointer;
+  font-weight: 700;
+  transition: background 0.18s;
+  box-shadow: 0 2px 14px rgba(79, 95, 240, 0.07);
+}
+
+.submit-btn:hover, .back-btn:hover {
+  background: #4956c4;
+  color: #fff;
+  box-shadow: 0 4px 24px rgba(68,91,224,0.10);
+  transform: translateY(-2px) scale(1.03);
+}
+
+.flashes {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 20px;
+}
+.flash {
+  padding: 9px 16px;
+  background: #ffdedb;
+  color: #8f231b;
+  border-radius: .6em;
+  margin-bottom: 9px;
+}
+.flash.danger {
+  background: #ffebee;
+  color: #b71c1c;
+}
+
+/* Weekly grid and cards */
+.meal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(192px, 1fr));
+  gap: 24px;
+  margin: 34px 0 38px 0;
+}
+
+.meal-card {
+  background: #f4f6ff;
+  border-radius: 0.9em;
+  box-shadow: 0 5px 16px rgba(89, 109, 242, 0.07);
+  padding: 21px 17px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.17s, box-shadow 0.17s;
+  border: 1.5px solid #dee6fd;
+  position: relative;
+  min-height: 80px;
+}
+.meal-card:hover {
+  background: #e5ebfe;
+  box-shadow: 0 8px 20px rgba(90, 120, 250, .10);
+  transform: translateY(-5px) scale(1.035);
+}
+
+.meal-title {
+  font-size: 1.13em;
+  font-weight: 600;
+  color: #263077;
+  margin-top: 0.4em;
+}
+
+/* Modal styling */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 40;
+  left: 0; top: 0;
+  width: 100vw; height: 100vh;
+  overflow: auto;
+  background: rgba(40,46,75,0.24);
+  transition: background 0.18s;
+}
+.modal-content {
+  background: #fff;
+  margin: 57px auto 0 auto;
+  padding: 32px 26px 28px 26px;
+  border-radius: 1em;
+  width: 98%;
+  max-width: 420px;
+  box-shadow: 0 8px 32px rgba(55,60,110,0.19);
+  position: relative;
+  animation: modalIn 0.19s;
+}
+@keyframes modalIn { from {transform: scale(0.93);} to {transform: scale(1);} }
+.close-btn {
+  position: absolute; top: 19px; right: 21px;
+  font-size: 1.7em; font-weight: bold;
+  color: #4f5ff0; cursor: pointer;
+  transition: color 0.18s;
+}
+.close-btn:hover { color: #b71c1c; }
+.modal-content h2 {
+  margin-bottom: 1em;
+}
+.modal-content ul, .modal-content ol {
+  margin: 0 0 0.6em 1em;
+}
+.modal-content ul li, .modal-content ol li {
+  font-size: 1.08em;
+  margin-bottom: 0.32em;
+}
+
+/* Hide scrolling behind modal */
+body.modal-open { overflow: hidden; }
+
+/* Back button */
+.back-btn {
+  display: inline-block;
+  background: #ebf1ff;
+  color: #415bb7;
+  padding: 9px 19px;
+  border-radius: 0.7em;
+  text-decoration: none;
+  font-weight: 650;
+  margin-top: 16px;
+  transition: background 0.18s;
+  border: 1px solid #dee6fd;
+  font-size: 1em;
+}
+
+/* Responsive */
+@media (max-width: 650px) {
+  .container {
+    max-width: 98vw;
+    padding: 11vw 3vw 12vw 3vw;
+  }
+  .main-title { font-size: 2em; }
+  .meal-grid { gap: 14px; }
+  .meal-card { font-size: 0.96em; }
+  .modal-content { max-width: 99vw; padding: 8vw 4vw 8vw 4vw; }
+}

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>AI Dinner Planner</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <div class="container">
+      <h1 class="main-title">AI-Powered Weekly Dinner Planner</h1>
+      <form method="post" class="goal-form">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <ul class="flashes">
+              {% for category, message in messages %}
+                <li class="flash {{ category }}">{{ message }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        {% endwith %}
+        <label for="diet_goal">Describe your dietary goal:</label>
+        <textarea name="diet_goal" id="diet_goal" rows="3" required placeholder="E.g. I want a high-protein bulking diet, or I need vegetarian meals for weight loss"></textarea>
+        <button class="submit-btn" type="submit">Generate Meal Plan</button>
+      </form>
+    </div>
+  </body>
+</html>

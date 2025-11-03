@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Your 7-Day Dinner Plan</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script>
+    // Modal logic: show/hide for mobile and desktop
+    function showDay(index) {
+      document.getElementById('modal-' + index).style.display = 'block';
+      document.body.classList.add("modal-open");
+    }
+    function closeDay(index) {
+      document.getElementById('modal-' + index).style.display = 'none';
+      document.body.classList.remove("modal-open");
+    }
+    window.onclick = function(event) {
+      for (let i = 0; i < 7; i++) {
+        let modal = document.getElementById('modal-' + i);
+        if (modal && event.target === modal) {
+          closeDay(i);
+        }
+      }
+    }
+    </script>
+  </head>
+  <body>
+    <div class="container">
+      <h1 class="main-title">Your 7-Day Dinner Plan</h1>
+      <p class="subtitle">Based on: <span class="diet-goal">{{ diet_goal }}</span></p>
+      <div class="meal-grid">
+        {% for day in week %}
+        <div class="meal-card" onclick="showDay({{ loop.index0 }})">
+          <h2>{{ day.day }}</h2>
+          <p class="meal-title">{{ day.meal_name }}</p>
+        </div>
+        {% endfor %}
+      </div>
+      {% for day in week %}
+      <div class="modal" id="modal-{{ loop.index0 }}">
+        <div class="modal-content">
+          <span class="close-btn" onclick="closeDay({{ loop.index0 }})">&times;</span>
+          <h2>{{ day.day }}: {{ day.meal_name }}</h2>
+          <h3>Ingredients:</h3>
+          <ul>
+            {% for ingredient in day.ingredients %}
+              <li>{{ ingredient }}</li>
+            {% endfor %}
+          </ul>
+          <h3>Recipe Steps:</h3>
+          <ol>
+            {% for step in day.recipe_steps %}
+              <li>{{ step }}</li>
+            {% endfor %}
+          </ol>
+        </div>
+      </div>
+      {% endfor %}
+      <a class="back-btn" href="{{ url_for('index') }}">&#8592; Start Over</a>
+    </div>
+  </body>
+</html>
